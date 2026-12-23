@@ -19,7 +19,7 @@ The running log for this project, so any session can pick up where the last one 
 ## Module 0: Foundation
 
 - [x] Step 1: tour of the generated project, pin Node 26
-- [ ] Step 2: Postgres role and databases (`wallet`, `wallet_test`), first `psql` session
+- [x] Step 2: Postgres role `wallet` (LOGIN, CREATEDB, not superuser) owning databases `wallet` and `wallet_test`; connect with `psql -h localhost -U wallet -d wallet` (TCP + password; the socket uses peer auth and refuses)
 - [ ] Step 3: validated config with `@nestjs/config` + Zod, `.env.example`
 - [ ] Step 4: TypeORM connection
 - [ ] Step 5: migration scripts, database reset script, `psql` tour
@@ -33,4 +33,4 @@ The running log for this project, so any session can pick up where the last one 
 
 ## Next
 
-Step 2 of Module 0.
+Step 3 of Module 0: validated config.
