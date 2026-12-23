@@ -38,6 +38,16 @@ describe('envSchema', () => {
     expect(envSchema.safeParse({ ...valid, PORT: 'abc' }).success).toBe(false);
   });
 
+  it('reads DB_LOGGING as a boolean, defaulting to false', () => {
+    expect(envSchema.parse(valid).DB_LOGGING).toBe(false);
+    expect(envSchema.parse({ ...valid, DB_LOGGING: 'true' }).DB_LOGGING).toBe(
+      true,
+    );
+    expect(
+      envSchema.safeParse({ ...valid, DB_LOGGING: 'yes please' }).success,
+    ).toBe(false);
+  });
+
   it('rejects an unknown NODE_ENV', () => {
     expect(envSchema.safeParse({ ...valid, NODE_ENV: 'staging' }).success).toBe(
       false,

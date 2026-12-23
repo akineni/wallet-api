@@ -21,7 +21,7 @@ The running log for this project, so any session can pick up where the last one 
 - [x] Step 1: tour of the generated project, pin Node 26
 - [x] Step 2: Postgres role `wallet` (LOGIN, CREATEDB, not superuser) owning databases `wallet` and `wallet_test`; connect with `psql -h localhost -U wallet -d wallet` (TCP + password; the socket uses peer auth and refuses)
 - [x] Step 3: validated config with `@nestjs/config` + Zod (`src/config/env.schema.ts`), `.env.example`; the app refuses to start without `DATABASE_URL` and `REDIS_URL`
-- [ ] Step 4: TypeORM connection
+- [x] Step 4: TypeORM 1.x connection via `TypeOrmModule.forRootAsync` in `src/app.module.ts` (`synchronize: false`, `autoLoadEntities`, `DB_LOGGING` off by default); `bigint` left as strings (default) until the Module 2 money decision
 - [ ] Step 5: migration scripts, database reset script, `psql` tour
 - [ ] Step 6: global validation and one error format
 - [ ] Step 7: `/health` and `/ready` with `@nestjs/terminus`
@@ -33,6 +33,6 @@ The running log for this project, so any session can pick up where the last one 
 
 ## Next
 
-Step 4 of Module 0: TypeORM connection.
+Step 5 of Module 0: migration scripts.
 
-Known gap: the e2e test boots `AppModule`, so it needs a `.env` (or env vars). Give tests their own config (`wallet_test`) when tests first touch the database.
+Known gap: the e2e test boots `AppModule`, so it needs a `.env` and a reachable Postgres. Give tests their own config (`wallet_test`) when tests first touch the database.

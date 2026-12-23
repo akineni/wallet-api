@@ -13,6 +13,10 @@ export const envSchema = z.object({
   // postgres://user:password@host:port/database
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
 
+  // Log every SQL query TypeORM runs. Off by default: query logs include
+  // parameter values, which may be personal data.
+  DB_LOGGING: z.stringbool().default(false),
+
   // redis://host:port, or rediss:// for TLS
   REDIS_URL: z.url({ protocol: /^rediss?$/ }),
 });
